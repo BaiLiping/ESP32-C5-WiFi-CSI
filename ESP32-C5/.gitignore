@@ -1,0 +1,11 @@
+backup/
+recordings/
+__pycache__/
+firmware/build/
+firmware/sdkconfig*
+!firmware/sdkconfig.defaults
+ui/node_modules/
+ui/dist/
+*.log
+
+receiver.local.json

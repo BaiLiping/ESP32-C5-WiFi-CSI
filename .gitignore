@@ -1,0 +1,32 @@
+# Other local disk images and workstation files live alongside this checkout.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/setup.sh
+!/ESP32-C5/
+!/CSI-Sensing/
+
+# Keep private measurements, device settings and generated files local.
+.env
+.env.*
+*.local.json
+*.tmp
+*.log
+__pycache__/
+.venv/
+node_modules/
+dist/
+*.bin
+*.img
+*.csv
+*.h5
+*.hdf5
+*.npz
+*.png
+*.jpg
+*.webp
+*.json
+!package.json
+!package-lock.json
+!receiver.example.json
