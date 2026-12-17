@@ -10,9 +10,9 @@ Capture complex Wi-Fi channel estimates on an ESP32-C5 and inspect them in two l
 
 The I/Q values represent the complex channel response for each subcarrier. They differ from time-domain samples taken by a software-defined radio. The motion detector identifies changes in the link. It cannot determine which object moved or establish that a room is empty.
 
-## Sample recording
+## Sample recordings
 
-The [empty-room dataset](data/empty-room/) contains 100 seconds of CSI on 5 GHz channel 44. Both the CSV and HDF5 files include the in-phase (I) and quadrature (Q) values for 52 subcarriers in each of 3,185 frames. The dataset folder includes a Python example for reading the complex channel estimates.
+The [empty-room dataset](data/empty-room/) groups captures by Wi-Fi band. The [5 GHz folder](data/empty-room/5GHz/) contains two 100-second recordings with complex I/Q estimates for 52 subcarriers. The [2.4 GHz measurement log](data/empty-room/2.4GHz/) documents an attempt that returned no CSI frames. The [manifest](data/empty-room/manifest.csv) lists the channel, bandwidth, frame count and file paths for each run.
 
 ## Ubuntu setup
 
