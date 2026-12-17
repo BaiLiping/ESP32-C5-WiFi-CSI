@@ -10,6 +10,10 @@ Capture complex Wi-Fi channel estimates on an ESP32-C5 and inspect them in two l
 
 The I/Q values represent the complex channel response for each subcarrier. They differ from time-domain samples taken by a software-defined radio. The motion detector identifies changes in the link. It cannot determine which object moved or establish that a room is empty.
 
+## Sample recording
+
+The [empty-room dataset](data/empty-room/) contains 100 seconds of CSI on 5 GHz channel 44. Both the CSV and HDF5 files include the in-phase (I) and quadrature (Q) values for 52 subcarriers in each of 3,185 frames. The dataset folder includes a Python example for reading the complex channel estimates.
+
 ## Ubuntu setup
 
 The host uses a graphical Ubuntu session with systemd user services, Python 3.12, uv or the Python venv module, Node.js 24 and npm. Live use also needs NetworkManager, iw, USB serial support, the acl and psmisc utilities, pkexec and a browser. The sensing launcher uses Google Chrome.
@@ -20,7 +24,7 @@ cd ESP32-C5-WiFi-CSI
 ./setup.sh
 ```
 
-Setup installs the host environment under `~/.local/share/esp32-c5`, builds both frontends, and installs two application launchers for the current user. Setup leaves the board untouched. The repository contains source, dependency locks and tests. Measurements, network settings, hardware IDs, firmware images and backups stay on the local machine.
+Setup installs the host environment under `~/.local/share/esp32-c5`, builds both frontends, and installs two application launchers for the current user. Setup leaves the board untouched. The repository contains source, dependency locks and tests. The recorder saves new measurements locally in a Git-ignored folder. Network settings, hardware IDs, firmware images and backups also stay on the local machine.
 
 ## First use with a board
 

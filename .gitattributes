@@ -1,2 +1,6 @@
 * text=auto
 *.sh text eol=lf
+
+# Preserve the original bytes of the published recording.
+"/data/empty-room/empty room.csv" -text
+"/data/empty-room/empty room.h5" binary
