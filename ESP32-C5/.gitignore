@@ -9,3 +9,4 @@ ui/dist/
 *.log
 
 receiver.local.json
+.allow-web-live

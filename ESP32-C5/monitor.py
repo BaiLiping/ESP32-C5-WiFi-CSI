@@ -7,12 +7,14 @@ import json
 import mimetypes
 import os
 import re
+import secrets
 import signal
 import threading
 import time
 from urllib.parse import urlsplit, parse_qs
 
 import serial
+import web_live
 
 from receiver import BINS, ROOT, Frame, ReceiverError, run_link
 
@@ -45,7 +47,8 @@ class Capture:
         self.watched = None
         self.output = None
         self.rows = 0
-        self.session = 0
+        # A restarted service must invalidate cursors in already-open views.
+        self.session = secrets.randbits(40) + 1
         self.history = deque(maxlen=9600)
         self.set_state('Ready')
 
@@ -151,7 +154,9 @@ class Capture:
             return dict(**status, frames=batch[::-1], rows=self.rows)
 
 
-class Handler(BaseHTTPRequestHandler):
+class Handler(web_live.WebLive, BaseHTTPRequestHandler):
+    web_host = ADDRESS
+
     def log_message(self, *args):
         pass
 
@@ -178,6 +183,8 @@ class Handler(BaseHTTPRequestHandler):
                 (not api or self.headers.get('X-CSI') == '1'))
 
     def do_GET(self):
+        if self.path == web_live.ROUTE:
+            return self.web_get(web_live.monitor_view, live)
         url = urlsplit(self.path)
         api = url.path.startswith('/api/')
         if not self.allowed(api):

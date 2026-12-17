@@ -7,6 +7,7 @@ import mimetypes
 import os
 from pathlib import Path
 import re
+import sys
 import threading
 import time
 import urllib.request
@@ -14,6 +15,9 @@ import urllib.request
 from sensing import CUES, Features, HISTORY, MOTION_ON, MOTION_OFF, Trigger, estimate, evaluate
 
 ROOT=Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT.parent / 'ESP32-C5'))
+import web_live
+
 SAVED=ROOT/'sessions'
 CALIBRATION=ROOT/'calibration.json'
 ADDRESS='127.0.0.1:8766'
@@ -240,7 +244,9 @@ class Sensor:
                 print('Source issue',type(err).__name__,flush=True)
                 time.sleep(1)
 
-class Handler(BaseHTTPRequestHandler):
+class Handler(web_live.WebLive, BaseHTTPRequestHandler):
+    web_host = ADDRESS
+
     def log_message(self,*args):pass
 
     def allowed(self):
@@ -261,6 +267,8 @@ class Handler(BaseHTTPRequestHandler):
         except (BrokenPipeError,ConnectionResetError):pass
 
     def do_GET(self):
+        if self.path == web_live.ROUTE:
+            return self.web_get(web_live.sensing_view, sensor)
         if not self.allowed():return self.reply({},403)
         p=self.path.split('?')[0]
         if p=='/api/live':

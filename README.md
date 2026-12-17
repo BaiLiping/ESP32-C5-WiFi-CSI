@@ -40,6 +40,16 @@ The hardware target is the [Waveshare ESP32-C5-WIFI6-KIT N32R8](https://docs.wav
 
 From the repository root, run `./ESP32-C5/start.sh --open` for [CSI Monitor](http://127.0.0.1:8765/) or `./CSI-Sensing/start.sh --open` for [CSI Sensing](http://127.0.0.1:8766/). Both listen on loopback. The second command also starts the monitor if needed. Keep both services in the same checkout.
 
+## Live viewing on bailiping.com
+
+After local setup, run `./CSI-Sensing/start.sh --web` on the computer connected to the ESP32-C5. This starts both services and enables the read-only website endpoints for this checkout. If you upgraded while the old services were running, finish any recording or guided test before restarting those services.
+
+Open [CSI Monitor](https://bailiping.com/csi-monitor/) or [CSI Sensing](https://bailiping.com/csi-sensing/) in Chrome on the same computer. Choose **Connect** and allow local network access if prompted. **Pause** freezes the display while the receiver continues. **Disconnect** stops the tab's requests. The usual idle timers still apply.
+
+Website access is off by default. The opt-in file `ESP32-C5/.allow-web-live` stays local and persists across service restarts. Run `./CSI-Sensing/start.sh --no-web` to revoke access for both endpoints immediately. The desktop apps remain available.
+
+While enabled, browser code from the origin `https://bailiping.com` can read current measurements from `/api/web-live` on loopback ports 8765 and 8766. Enable this only if you trust that origin. Requests can wake an idle receiver. The monitor supplies a rolling window of complex channel estimates and the sensor supplies its current detector output. The website endpoints exclude network credentials, device identifiers, saved files and controls. Visitors to the site connect to their own computer.
+
 ## Tests
 
 These checks use synthetic data and can run without a board.

@@ -1,6 +1,10 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")"
+case ${1-} in
+    --web) touch .allow-web-live ;;
+    --no-web) rm -f -- .allow-web-live; echo "Website live access disabled."; exit 0 ;;
+esac
 base="$HOME/.local/share/esp32-c5/host-env/bin"
 url="http://127.0.0.1:8765/"
 # A temporary per-device ACL expires when the adapter is unplugged.
@@ -22,6 +26,9 @@ if ! systemctl --user is-active --quiet esp32-csi-monitor.service; then
       "$base/python" "$PWD/monitor.py"
 fi
 echo "CSI Monitor on $url"
+if [[ -f .allow-web-live ]]; then
+    echo "Live viewing enabled for https://bailiping.com. Run ./start.sh --no-web to disable."
+fi
 if [[ ${1-} == --open ]]; then
     for _ in {1..25}; do
         if curl -fsS --noproxy '*' "$url" >/dev/null 2>&1; then exec xdg-open "$url"; fi
