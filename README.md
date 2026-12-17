@@ -12,7 +12,7 @@ The I/Q values represent the complex channel response for each subcarrier. They 
 
 ## Sample recordings
 
-The [empty-room dataset](data/empty-room/) groups captures by Wi-Fi band. The [5 GHz folder](data/empty-room/5GHz/) contains two 100-second recordings with complex I/Q estimates for 52 subcarriers. The [2.4 GHz measurement log](data/empty-room/2.4GHz/) documents an attempt that returned no CSI frames. The [manifest](data/empty-room/manifest.csv) lists the channel, bandwidth, frame count and file paths for each run.
+The [5 GHz empty-room dataset](data/empty-room/) contains [two 100-second recordings](data/empty-room/5GHz/) from channel 44 (5,220 MHz). The ESP32-C5 used a **20 MHz receiver bandwidth** and recorded complex I/Q estimates for 52 subcarriers. The [manifest](data/empty-room/manifest.csv) lists the frame counts, timestamps and file paths for each run.
 
 ## Ubuntu setup
 
